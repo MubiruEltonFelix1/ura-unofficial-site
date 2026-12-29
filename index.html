@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>URA Services Uganda | Unofficial directory</title>
-<link rel="stylesheet" href="style.css">
-<div class="bar"><div class="wrap"><span>🇺🇬　 Uganda Revenue Authority　 ·　 Unofficial redesign</span><a href="tel:0800117000"><i>phone</i>0800 117 000</a><a href="mailto:services@ura.go.ug"><i>mail</i>services@ura.go.ug</a></div></div>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#082957"><link rel="icon" href="icon192.png"><link rel="stylesheet" href="style.css">
+<div class="bar"><div class="wrap"><span>🇺🇬　 Uganda Revenue Authority　 ·　 Unofficial redesign</span><a href="tel:0800117000"><i>phone</i>0800 117 000</a><a href="mailto:services@ura.go.ug"><i>mail</i>services@ura.go.ug</a><button id="prefs" aria-label="Display and language"><i>settings-2</i> Display</button></div></div>
 <header class="wrap"><a class="brand" href="#home"><strong>URA</strong><small>Uganda Revenue<br>Authority</small></a>
-<nav><a href="#home">Home</a><a href="#services">Services</a><a href="#tools">Calculators</a><a href="#calendar">Tax calendar</a><a href="#help">Help centre</a></nav>
+<nav><a href="#home">Home</a><a href="#services">Services</a><a href="#tools">Calculators</a><a href="#learn">Tax Academy</a><a href="#hub">Resources</a></nav>
 <a class="login" href="#dashboard"><i>layout-dashboard</i> Demo dashboard</a><button id="menu" aria-label="Toggle navigation" aria-expanded="false"><i>menu</i></button></header>
-<main tabindex="-1"><template id="home">
+<dialog id="panel"></dialog><button id="ask" aria-label="Ask URA" title="Ask URA"><i>message-circle</i> Ask URA</button><div id="dock"><a href="#home">Home</a><a href="#services">Services</a><a href="#tools">Tools</a><a href="#saved">Saved</a><a href="#hub">More</a></div><main tabindex="-1"><template id="home">
 <section class="hero"><div class="wrap">
-<h1>Tax services,<br><em>made simple.</em></h1>
-<p>Find the right URA service and get started online.</p>
+<h1>Your taxes,<br><em>made simple.</em></h1>
+<p>Explore services, estimate taxes and plan your next step.</p>
 <form role="search"><i>search</i><input type="search" aria-label="Search services" placeholder="Search services…" maxlength="80"><button>Search</button></form>
 <div class="popular">Popular <button data-query="TIN">TIN</button><button data-query="EFRIS">EFRIS</button><button data-query="PRN">PRN</button><button data-query="Tax clearance">Tax clearance</button></div>
 </div></section>
@@ -18,6 +18,6 @@
 </template><div id="view"></div></main>
 <footer id="contact"><div class="wrap"><h2>Need help?</h2><p>Contact URA directly for assistance with your taxes.</p>
 <a href="tel:0800117000"><i>phone</i>0800 117 000</a> <a href="mailto:services@ura.go.ug"><i>mail</i>services@ura.go.ug</a>
-<hr><div class="links"><a href="#tin">TIN guide</a><a href="#calendar">Tax calendar</a><a href="#tools">Calculators</a><a href="https://ura.go.ug/en/etax-login/">Official eTax login ↗</a></div><br>Independent, unofficial redesign. This site is not affiliated with the Uganda Revenue Authority. All services open on <a href="https://ura.go.ug/">ura.go.ug</a>.</div></footer>
-<script src="data.js"></script><script src="app.js"></script>
+<hr><div class="links"><a href="#about">About this redesign</a><a href="#learn">Tax Academy</a><a href="#docs">Documents</a><a href="#saved">Saved services</a><a href="#help">Help centre</a><a href="#tin">TIN guide</a><a href="#calendar">Tax calendar</a><a href="#tools">Calculators</a><a href="https://ura.go.ug/en/etax-login/">Official eTax login ↗</a></div><br>Independent, unofficial redesign. This site is not affiliated with the Uganda Revenue Authority. All services open on <a href="https://ura.go.ug/">ura.go.ug</a>.</div></footer>
+<script src="data.js"></script><script src="v3.js"></script><script src="app.js"></script>
 </html>
