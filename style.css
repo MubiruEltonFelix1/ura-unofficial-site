@@ -1,0 +1,91 @@
+@font-face{font-family:Jakarta;src:url(font.woff2);font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;font:500 15px Jakarta,sans-serif;color:#092954}
+.wrap{width:min(88%,1210px);margin:auto}
+a,button{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-weight:650}
+button,input{font:inherit}
+button{cursor:pointer;background:none;border:none;padding:0;font-weight:650}
+a:hover,button:hover{color:#0964cf}
+.bar,footer{background:#082957;color:white;font-size:13px}
+.bar div,header,nav,.row,form,.popular{display:flex;align-items:center}
+.bar div{height:38px;gap:28px}
+.bar span{margin-right:auto}
+.bar svg,footer svg{width:16px}
+.bar a:hover,footer a:hover{color:#ffd020}
+header,.row{justify-content:space-between}
+header{height:86px;position:relative}
+.brand strong{font:1000 italic 38px Arial;letter-spacing:-3px;border-bottom:5px solid #ffca08;line-height:1}
+.brand small{border-left:1px solid #bac7d5;padding-left:10px;line-height:1.3;font-weight:800}
+nav{gap:clamp(18px,2.6vw,46px)}
+nav a:first-child{color:#075ac4;position:relative}
+nav a:first-child:after{position:absolute;content:'';height:3px;background:#ffca08;width:100%;bottom:-12px}
+.login{background:#073d85;color:white;padding:14px 21px;border-radius:10px}
+.login:hover{background:#075dc1;color:white}
+#menu{display:none}
+.hero{background:linear-gradient(90deg,#eff9ff 0%,#eaf8ff 42%,transparent 66%),url(kampala.webp) right 45%/59% auto no-repeat,#daf5ff}
+.hero .wrap{padding:clamp(44px,4.3vw,78px) 0}
+h1{font-size:clamp(54px,5vw,78px);line-height:1.08;letter-spacing:-.055em;margin:0;font-weight:800}
+em{font-style:normal;color:#075abc}
+.hero p{font-size:18px;color:#354f6d;margin:20px 0 28px}
+form{width:min(52%,600px);background:white;border:1px solid #d4e1ed;border-radius:14px;padding:7px 7px 7px 21px;box-shadow:0 6px 24px #133c7017;gap:13px}
+form:focus-within{outline:3px solid #0964cf}
+form svg{width:24px;height:24px;color:#47607e}
+input{min-width:0;flex:1;border:none;outline:none;font-size:16px;color:inherit}
+form button{background:#ffcb0a;padding:16px 30px;border-radius:9px;font-weight:800}
+form button:hover{background:#ffdc55;color:inherit}
+.popular{margin-top:19px;gap:10px;font-size:13px;font-weight:750}
+.popular button{border:1px solid #b9d4ec;background:#ffffff85;border-radius:24px;padding:6px 14px;color:#164b85}
+.popular button:hover{background:white;border-color:#075abc}
+#services{padding:46px 0 70px}
+h2{font-size:31px;letter-spacing:-1px;margin:0}
+.row{margin-bottom:25px}
+#more{color:#075abc;font-weight:750}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{border:1px solid #dae3ed;box-shadow:0 3px 10px #08295707;border-radius:16px;padding:24px;display:block;position:relative;color:#51647a;font-weight:500;line-height:1.6;font-size:14px;transition:.18s}
+.card:hover{border-color:#458be0;transform:translateY(-3px);box-shadow:0 6px 18px #08295712}
+.card>svg{position:absolute;right:21px;top:24px;color:#527297}
+.card span{display:grid;place-items:center;width:50px;height:50px;background:#e8f2ff;color:#075abc;border-radius:14px}
+.card span svg{width:26px;height:26px}
+.card:nth-child(4n+2) span{background:#e0f7f2;color:#008575}
+.card:nth-child(4n+3) span{background:#fff5d6;color:#a96900}
+.card:nth-child(4n) span{background:#f0ecff;color:#704ac6}
+h3{color:#092954;margin:16px 0 5px;font-size:19px;letter-spacing:-.5px}
+footer{padding:40px 0;line-height:1.8}
+footer a{margin-right:15px}
+hr{border:0;border-top:1px solid #ffffff40;margin:24px 0}
+@media(max-width:1050px){
+nav{display:none}
+#menu{display:flex;padding:10px}
+.login{margin-left:auto;margin-right:12px}
+nav.open{display:grid;position:absolute;top:100%;background:white;padding:25px;width:100%;z-index:2;box-shadow:0 10px 24px #1233}
+nav a:first-child:after{display:none}
+#grid{grid-template-columns:repeat(2,1fr)}
+.hero{background-size:auto,65% 100%,auto;background-position:center,right center,center}
+.hero p{max-width:45%}
+}
+@media(max-width:760px){
+.bar a,.brand small{display:none}
+.bar{font-size:11px}
+.bar span{margin:auto}
+header{height:68px}
+.brand strong{font-size:30px}
+.login{padding:11px 14px;font-size:13px}
+.hero{background:linear-gradient(#eaf8ff calc(100% - 55vw),transparent calc(100% - 39vw)),url(kampala.webp) center bottom/100% auto no-repeat,#eaf8ff}
+.hero .wrap{padding:36px 0 55vw}
+h1{font-size:clamp(43px,11vw,56px)}
+.hero p{font-size:16px;max-width:100%;margin:16px 0 22px}
+form{width:100%;padding:5px 5px 5px 12px;gap:5px}
+form button{padding:13px;font-size:14px}
+.popular{gap:5px;font-size:11px;flex-wrap:wrap;margin-top:14px}
+.popular button{padding:6px 9px}
+#services{padding:30px 0}
+h2{font-size:21px}
+#more{font-size:12px;gap:3px}
+#grid{gap:10px}
+.card{padding:14px;font-size:12px}
+.card>svg{top:13px;right:10px;width:17px}
+.card span{width:39px;height:39px;border-radius:10px}
+.card span svg{width:22px}
+h3{font-size:16px;line-height:1.3}
+}
+@media(max-width:365px){#grid{grid-template-columns:1fr}.row{flex-wrap:wrap;gap:10px}}
