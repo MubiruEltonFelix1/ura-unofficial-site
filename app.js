@@ -36,7 +36,7 @@ const groups={'All':directory,'Individuals':[0,1,2,3,4,6,7,8,9,10,11,15,16,18],'
 function listing(home,query){
  if(home){
  view.replaceChildren($('#home').content.cloneNode(true))
- $('#quick').insertAdjacentHTML('beforebegin','<div class="shortcuts"><div class="wrap">'+tools.map(([ic,n,d,url])=>`<a href="${url}">${icon(ic)}${n}${icon('chevron-right')}</a>`).join('')+'</div></div>')
+ homeExtras()
  hydrate(view)
  }else page('All services','Explore 20 services. External links take you to the official URA website.',
  `<form role="search">${icon('search')}<input type="search" placeholder="Search services…" aria-label="Search services"><button>Search</button></form><div class="tabs">${Object.keys(groups).map(g=>'<button>'+g+'</button>').join('')}</div><p id="count" aria-live="polite"></p><div id="grid"></div>`)
@@ -46,16 +46,16 @@ function listing(home,query){
  function update(){
  const q=input.value.trim().toLowerCase()
  let rows=group==='All'?directory:groups[group].map(i=>directory[i])
- if(home&&!q)rows=rows.slice(0,8)
+ if(home&&!q)rows=profiles[persona][1].map(i=>directory[i])
  if(q)rows=rows.concat(group==='All'?tools:[]).filter(([,n,d])=>q.split(/\s+/).every(w=>(n+' '+d).toLowerCase().includes(w)))
  if(home){
- $('#quick h2').textContent=q?'Results ('+rows.length+')':'Quick services'
+ $('#quick h2').textContent=q?'Results ('+rows.length+')':persona==='Everyone'?'Quick services':'For '+persona.toLowerCase()
  $('.popular').hidden=!!q
  $('.suggestions')?.remove()
  if(q)$('form').insertAdjacentHTML('afterend','<div class="suggestions">'+(rows.slice(0,4).map(([ic,n,d,url])=>`<a href="${url}">${icon(ic)}${n}</a>`).join('')||'<p>No matches. Try “payment” or “TIN”.</p>')+'</div>')
  }
  else $('#count').textContent=rows.length+' results'
- grid.innerHTML=cards(rows)||'<div>No matches. <button id="reset">Clear filters</button></div>'
+ grid.innerHTML=saveCards(rows)||'<div>No matches. <button id="reset">Clear filters</button></div>'
  if($('#reset'))$('#reset').onclick=()=>{group='All';input.value='';update();input.focus()}
  view.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',group===b.textContent))
  }
@@ -82,26 +82,6 @@ function tin(){
 const source='https://taxsummaries.pwc.com/uganda/'
 function paye(x){
  return Math.round((Math.max(0,x-335000)*20+Math.max(0,x-410000)*5+Math.max(0,x-485000)*5+Math.max(0,x-10000000)*10)/100)
-}
-function calculator(type){
- const vat=type==='VAT',duty=type==='Import duty'
- page('Tax calculators','Estimates in Ugandan shillings. Confirm the amount with URA before paying.',
- `<div class="tabs">${['PAYE','VAT','Import duty'].map(t=>`<button aria-pressed="${t===type}">${t}</button>`).join('')}</div>
- <article><h2>${type} estimate</h2><label>${vat?'Price':duty?'Customs value':'Monthly taxable pay'} (UGX)<input id="amount" type="number" min="0" max="1000000000000" value="1000000"></label>
- ${vat?'<label>Price basis<select><option>Excluding VAT</option><option>Including VAT</option></select></label>':duty?'<label>Applicable duty rate (%)<input type="number" id="rate" min="0" max="100" step="any" placeholder="Enter rate"></label>':''}
- <output aria-live="polite"></output><p>${duty?'For percentage duties only. Excludes VAT, excise and other charges.':vat?'Standard rate of 18% only. Excludes exempt and zero-rated supplies.':'Resident employee with constant monthly taxable pay. Annual bands divided by 12. Excludes NSSF and other deductions.'}</p>
- <a href="${duty?services[13][3]:source+(vat?'corporate/other-taxes':'individual/taxes-on-personal-income')}">${duty?'URA customs valuation':'PwC Uganda rates · October 2026'} ↗</a></article>`)
- view.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>calculator(b.textContent))
- function compute(){
- const x=$('#amount').valueAsNumber,r=duty?$('#rate').valueAsNumber:0,out=$('output')
- if(!Number.isFinite(x+r)||!$('#amount').validity.valid||r<0||r>100){out.textContent='Enter a valid amount and any required rate (0–100%).';return}
- const inc=vat&&$('select').selectedIndex===1
- const tax=vat?Math.round(x*18/(inc?118:100)):duty?Math.round(x*r/100):paye(x)
- const money=n=>'UGX '+n.toLocaleString('en-US')
- out.innerHTML=type+'<h2>'+money(tax)+'</h2>'+(duty?'Customs value plus duty':vat?(inc?'Price excluding VAT':'Price including VAT'):'Pay after PAYE')+' · '+money(x+((vat&&!inc)||duty?tax:-tax))
- }
- $('article').oninput=compute
- compute()
 }
 function calendar(offset=0){
  const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Africa/Kampala'}))
@@ -139,11 +119,14 @@ function help(){
  <div class="actions"><a href="tel:0800117000">Call 0800 117 000</a><a href="mailto:services@ura.go.ug">services@ura.go.ug</a></div></article>`)
 }
 function route(){
+ if(panel.open)panel.close()
  const [key,params]=location.hash.slice(1).split('?')
- const routes={home:()=>listing(true,''),services:()=>listing(false,new URLSearchParams(params).get('q')||''),tin,tools:()=>calculator('PAYE'),dashboard,help,calendar}
+ const routes={hub,learn,docs,saved,about,offices,news,feedback,home:()=>listing(true,''),services:()=>listing(false,new URLSearchParams(params).get('q')||''),tin,tools:()=>estimate(new URLSearchParams(params).get('type')),dashboard,help,calendar}
  const name=Object.hasOwn(routes,key)?key:'home'
  toggle(false)
  routes[name]()
+ if(name==="dashboard")finance()
+ translateNav()
  nav.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+name?'page':'false'))
  document.title=$('h1').innerText.replace(/\s+/g,' ')+' | Unofficial URA guide'
  $('main').focus({preventScroll:true})
